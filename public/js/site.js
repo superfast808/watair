@@ -197,7 +197,9 @@ if (capacityButtons.length) {
   const gtmId = gtmMeta?.content || '';
   const validGtm = /^GTM-[A-Z0-9]{4,20}$/.test(gtmId);
   // Reconfirm consent for visitors whose choice predates the container installation.
-  const storageKey = validGtm ? 'watair_cookie_consent_gtm_v1_' + gtmId : 'watair_cookie_consent_v1';
+  const clarityId = document.querySelector('meta[name="watair-clarity"]')?.content || '';
+  const clarityConsentSuffix = clarityId ? '_clarity_' + clarityId : '';
+  const storageKey = (validGtm ? 'watair_cookie_consent_gtm_v1_' + gtmId : 'watair_cookie_consent_v1') + clarityConsentSuffix;
   const banner = document.querySelector('[data-cookie-consent]');
   const preferences = document.querySelector('[data-cookie-preferences]');
   if (!banner || !preferences) return;

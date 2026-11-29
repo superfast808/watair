@@ -53,7 +53,7 @@
 <div class="cookie-consent" data-cookie-consent hidden>
   <div class="cookie-consent-copy">
     <strong>Cookie choices</strong>
-    <p>We use essential browser storage for core website functions. Optional analytics and marketing categories remain off unless you choose to allow them.<% if(settings.google_tag_manager_id){ %> Google Tag Manager requires both optional categories to be accepted.<% } %></p>
+    <p>We use essential browser storage for core website functions. Optional analytics and marketing categories remain off unless you choose to allow them. Analytics includes Microsoft Clarity heatmaps and session recordings.<% if(settings.google_tag_manager_id){ %> Google Tag Manager requires both optional categories to be accepted.<% } %></p>
     <a href="/cookies">Read the cookie notice</a>
   </div>
   <div class="cookie-consent-actions">
@@ -72,7 +72,7 @@
     </header>
     <p>Essential storage is always enabled because it is required for security and requested website functions.</p>
     <label class="cookie-choice"><span><strong>Essential</strong><small>Security, administrator sign-in and checkout functionality.</small></span><input type="checkbox" checked disabled></label>
-    <label class="cookie-choice"><span><strong>Analytics</strong><small>Optional website measurement tools.</small></span><input type="checkbox" data-cookie-analytics></label>
+    <label class="cookie-choice"><span><strong>Analytics</strong><small>Optional website measurement, Microsoft Clarity heatmaps and session recordings.</small></span><input type="checkbox" data-cookie-analytics></label>
     <label class="cookie-choice"><span><strong>Marketing</strong><small>Optional advertising measurement and remarketing tools.</small></span><input type="checkbox" data-cookie-marketing></label>
     <div class="cookie-preferences-actions">
       <button type="button" class="button" data-cookie-save>Save choices</button>
@@ -81,6 +81,6 @@
   </section>
 </div>
 
-<script src="/js/site.js?v=<%= assetVersion %>-gtm2" defer></script>
+<script src="/js/site.js?v=<%= assetVersion %>-clarity1" defer></script>
 </body>
 </html>

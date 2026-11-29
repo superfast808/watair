@@ -4,7 +4,9 @@
   const gtmId = gtmMeta?.content || '';
   const validGtm = /^GTM-[A-Z0-9]{4,20}$/.test(gtmId);
   if (!validGtm || gtmMeta.dataset.disabled === 'true') return;
-  const storageKey = 'watair_cookie_consent_gtm_v1_' + gtmId;
+  const clarityId = document.querySelector('meta[name="watair-clarity"]')?.content || '';
+  const clarityConsentSuffix = clarityId ? '_clarity_' + clarityId : '';
+  const storageKey = 'watair_cookie_consent_gtm_v1_' + gtmId + clarityConsentSuffix;
   let gtmLoaded = false;
   const applyGtm = choice => {
     if (!validGtm || gtmMeta?.dataset.disabled === 'true') return;

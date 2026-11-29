@@ -100,7 +100,7 @@ app.set('views', path.join(__dirname, 'views'));
 
 app.use((req,res,next) => {
   const publicTracking = !/^\/(?:admin|order|buy|checkout|payments)(?:\/|$)/i.test(req.path) && !siteNoindex;
-  const tracking = publicTracking ? ['https://*.googletagmanager.com','https://*.google-analytics.com','https://*.analytics.google.com','https://*.googleadservices.com','https://*.doubleclick.net','https://www.google.com','https://www.google.co.uk'] : [];
+  const tracking = publicTracking ? ['https://*.googletagmanager.com','https://*.google-analytics.com','https://*.analytics.google.com','https://*.googleadservices.com','https://*.doubleclick.net','https://www.google.com','https://www.google.co.uk','https://*.clarity.ms','https://clarity.ms','https://c.bing.com'] : [];
   return helmet({
   contentSecurityPolicy: {
     directives: {
